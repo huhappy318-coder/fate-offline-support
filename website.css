@@ -1,0 +1,165 @@
+/* Fate Offline • the same night lake as the iPhone app */
+:root {
+  color-scheme: light dark;
+  --paper: #fcf9f5;
+  --ink: #2f2636;
+  --muted: #655b68;
+  --line: #d9cfd3;
+  --plum: #77405f;
+  --wash: #f4ebea;
+  --alert: #6a3624;
+  --alert-bg: #ffe4ca;
+  --display: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --body: "Avenir Next", Avenir, "Gill Sans", "Trebuchet MS", sans-serif;
+  --edge: clamp(1.125rem, 5vw, 3rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15151e;
+    --ink: #faf3eb;
+    --muted: #c8c1cd;
+    --line: #43404e;
+    --plum: #f1becf;
+    --wash: #25232f;
+    --alert: #ffe0bd;
+    --alert-bg: #4b2e24;
+  }
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 1.5rem }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.65 var(--body);
+  overflow-wrap: anywhere;
+}
+a { color: var(--plum); text-underline-offset: .22em; text-decoration-thickness: .06em }
+a:hover { text-decoration-thickness: .13em }
+:focus-visible { outline: .16rem solid currentColor; outline-offset: .17rem; border-radius: .15rem }
+.skip { position: absolute; z-index: 3; top: -30rem; left: var(--edge); background: var(--paper); padding: .7rem }
+.skip:focus { top: 1rem }
+.wrap { width: min(100% - 2 * var(--edge), 63rem); margin: 0 auto }
+.draft {
+  background: var(--alert-bg); color: var(--alert); text-align: center;
+  font: 600 .875rem/1.5 var(--body); padding: .5rem var(--edge);
+}
+.mast { color: #fff7ec; background: #10101f }
+.links, .wordmark, .tabs, footer .wrap {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+}
+.links { min-height: 4.25rem; justify-content: space-between; padding-block: .4rem }
+.wordmark { font: 1.4rem/1.15 var(--display); letter-spacing: -.035em; gap: .38rem }
+.wordmark svg { width: 1.2em; height: 1.2em; color: #f8c8d0 }
+.tabs { gap: clamp(.75rem, 2.6vw, 1.75rem); font-size: .98rem }
+.tabs a, footer a, .toc a, .jump a { display: inline-flex; align-items: center; min-height: 2.75rem }
+.tabs a { color: #ded9e2; text-decoration: none }
+.tabs a:hover, .tabs a[aria-current] {
+  text-decoration: underline; color: #fff8ed; text-decoration-color: #f8c8d0;
+  text-decoration-thickness: .1em; text-underline-offset: .5em;
+}
+.scene {
+  position: relative; isolation: isolate; display: flex; align-items: center;
+  min-height: clamp(11rem, 20vw, 16rem);
+  background: #222338 url("nightfall.png") center 80% / cover no-repeat;
+}
+.scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to right, rgb(13 14 30 / .72), rgb(17 17 36 / .54) 30%, transparent 67%),
+              linear-gradient(to bottom, #10101f, transparent 40%);
+}
+.scene .wrap { padding-block: 1.25rem 3rem }
+.moon {
+  position: absolute; left: 68%; top: 34%; width: clamp(3.4rem, 6.6vw, 5.6rem);
+  transform: translate(-50%, -50%); filter: drop-shadow(0 0 .9rem #febd9580);
+  color: #fff1d9; z-index: -1;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.14; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2.8rem, 6.4vw, 4.9rem); letter-spacing: -.045em; width: 60% }
+h2 { font-size: clamp(1.7rem, 3vw, 2.12rem); letter-spacing: -.029em }
+h3 { font-size: 1.4rem; margin-top: 1.8rem }
+.eyebrow {
+  display: block; font: 600 .74rem/1.45 var(--body); text-transform: uppercase;
+  letter-spacing: .15em; color: var(--muted); margin: 0 0 .5rem;
+}
+.scene .eyebrow { color: #f7ced8 }
+main {
+  display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr);
+  gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2rem, 5vw, 4rem);
+}
+.toc { align-self: start; position: sticky; top: 2rem }
+.toc a { display: flex; line-height: 1.36; padding: .45rem 0; font-size: 1rem; text-decoration: none }
+.toc a:hover { text-decoration: underline }
+.toc .eyebrow { margin-bottom: .8rem }
+.jump { display: none }
+.article { max-width: 40rem; min-width: 0 }
+.lead { font: 500 clamp(1.48rem, 2.8vw, 1.95rem)/1.32 var(--display); letter-spacing: -.023em; margin-top: 0 }
+p { margin: .92rem 0; text-wrap: pretty }
+strong { font-weight: 600 }
+section { margin-top: 2.4rem; border-top: 1px solid var(--line); padding-top: 2.2rem }
+section:target h2 { color: var(--plum) }
+li { padding-inline-start: .38rem; margin: .6rem 0 }
+ul, ol { padding-inline-start: 1.25rem }
+li::marker { color: var(--plum); font-weight: 600 }
+details { border-bottom: 1px solid var(--line) }
+details:last-child { border: 0 }
+details > :last-child { margin-bottom: 1.35rem }
+summary {
+  min-height: 2.75rem;
+  display: flex; align-items: center; gap: 1.2rem; justify-content: space-between;
+  list-style: none; cursor: pointer; line-height: 1.45; font-weight: 600; padding: 1.15rem 0;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: ""; width: .55rem; height: .55rem; flex: none; border: solid var(--plum);
+  border-width: 0 .1rem .1rem 0; transform: rotate(45deg); margin: -.25rem .4rem 0 0;
+}
+details[open] summary { color: var(--plum); padding-bottom: 0 }
+details[open] summary::after { transform: rotate(225deg); margin-top: .25rem }
+summary:hover { color: var(--plum) }
+.note { background: var(--wash); padding: 1rem 1.1rem; border-radius: .8rem }
+.owner {
+  font: 600 .91rem/1.55 var(--body); color: var(--alert); background: var(--alert-bg);
+  border-radius: .22rem; padding: .09rem .28rem; box-decoration-break: clone;
+}
+.fine { font-size: .95rem; color: var(--muted) }
+footer { border-top: 1px solid var(--line) }
+footer .wrap { padding-block: 1rem; justify-content: space-between; font-size: .94rem }
+@media (max-width: 46rem), (max-height: 34rem) {
+  main { display: block }
+  .toc { display: none }
+  .jump { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-size: .95rem; margin-top: .6rem }
+  .article { margin-inline: auto }
+  section { margin-top: 1.75rem; padding-top: 1.65rem }
+}
+@media (max-width: 40rem) {
+  .wordmark { font-size: 1.24rem }
+  .tabs { font-size: .925rem }
+  .links { min-height: 3.75rem }
+  .scene { min-height: 10rem; background-position: 28% bottom }
+  .scene .wrap { padding-bottom: 2.75rem }
+  .moon { left: 77%; top: 36%; width: 3.5rem }
+  h1 { font-size: clamp(2.4rem, 11vw, 3.3rem); width: 70% }
+  .scene .eyebrow { font-size: .66rem; letter-spacing: .12em; width: 70% }
+}
+@media (max-width: 21rem) {
+  .wordmark { font-size: 1.1rem }
+  .wordmark svg { width: 1em; height: 1em }
+  .tabs { gap: .7rem; font-size: .89rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  summary::after { transition: transform .15s ease-out }
+}
+@media print {
+  :root { --paper: white; --ink: black; --line: #999; --muted: #222; --plum: #222 }
+  .tabs, .jump, .toc, footer, .moon { display: none }
+  .mast, .scene { background: none; color: #111; min-height: 0 }
+  .scene::before { display: none }
+  .scene .eyebrow { color: inherit }
+  .scene .wrap { padding-block: .5rem }
+  main { display: block; padding-top: .5rem }
+  .article { max-width: none }
+  h2, h3, summary { break-after: avoid }
+  summary::after { display: none }
+  details::details-content { display: block; content-visibility: visible }
+}
